@@ -1,5 +1,6 @@
 package com.raul.showstream
 
+import android.util.Patterns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +30,9 @@ fun LoginScreen(modifier: Modifier = Modifier) {
     // Conservo lo escrito mientras se utiliza el formulario.
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
+    // Guardo el mensaje de error de cada campo.
+    var emailError by rememberSaveable { mutableStateOf("") }
+    var passwordError by rememberSaveable { mutableStateOf("") }
 
     Column(
         modifier = modifier
@@ -48,10 +52,19 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it },
+            onValueChange = {
+                email = it
+                emailError = ""
+            },
             label = { Text("Email") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            isError = emailError.isNotEmpty(),
+            supportingText = {
+                if (emailError.isNotEmpty()) {
+                    Text(emailError)
+                }
+            },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
             )
@@ -59,10 +72,19 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
         OutlinedTextField(
             value = password,
-            onValueChange = { password = it },
+            onValueChange = {
+                password = it
+                passwordError = ""
+            },
             label = { Text("Contraseña") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            isError = passwordError.isNotEmpty(),
+            supportingText = {
+                if (passwordError.isNotEmpty()) {
+                    Text(passwordError)
+                }
+            },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password
@@ -71,7 +93,23 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
-                // Aquí conectaré la validación y el servicio de login.
+                // Quito espacios al principio y al final del email.
+                email = email.trim()
+
+                emailError = when {
+                    email.isBlank() -> "Introduce tu email."
+                    !Patterns.EMAIL_ADDRESS.matcher(email).matches() ->
+                        "Introduce un email válido."
+                    else -> ""
+                }
+
+                passwordError = if (password.isBlank()) {
+                    "Introduce tu contraseña."
+                } else {
+                    ""
+                }
+
+                // Añadiré la petición de login cuando ambos campos sean válidos.
             },
             modifier = Modifier.fillMaxWidth()
         ) {
