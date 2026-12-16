@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.raul.showstream.data.SessionManager
 import com.raul.showstream.ui.theme.ShowStreamTheme
 import kotlinx.coroutines.delay
 
@@ -37,8 +40,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ShowStreamNavigation(modifier: Modifier = Modifier) {
-    // Uso este controlador para cambiar de pantalla.
     val navController = rememberNavController()
+    val context = LocalContext.current
+
+    val sessionManager = remember(context) {
+        SessionManager(context)
+    }
 
     NavHost(
         navController = navController,
@@ -49,11 +56,16 @@ fun ShowStreamNavigation(modifier: Modifier = Modifier) {
             SplashScreen()
 
             LaunchedEffect(Unit) {
-                // Espero dos segundos antes de mostrar el login.
                 delay(2000)
 
-                navController.navigate("login") {
-                    // Retiro el splash del historial al abrir el login.
+                // Consulto la sesión para elegir la pantalla de destino.
+                val destination = if (sessionManager.isLoggedIn()) {
+                    "series"
+                } else {
+                    "login"
+                }
+
+                navController.navigate(destination) {
                     popUpTo("splash") {
                         inclusive = true
                     }
@@ -64,7 +76,36 @@ fun ShowStreamNavigation(modifier: Modifier = Modifier) {
         }
 
         composable("login") {
-            LoginScreen()
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate("series") {
+                        // Retiro Login para que Atrás no vuelva al formulario.
+                        popUpTo("login") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        composable("series") {
+            SeriesListScreen(
+                onLogout = {
+                    // Borro la sesión antes de regresar al formulario.
+                    sessionManager.clearSession()
+
+                    navController.navigate("login") {
+                        // Retiro el catálogo del historial de navegación.
+                        popUpTo("series") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
     }
 }

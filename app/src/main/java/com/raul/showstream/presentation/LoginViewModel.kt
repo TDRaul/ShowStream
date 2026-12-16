@@ -1,7 +1,9 @@
 package com.raul.showstream.presentation
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.raul.showstream.data.SessionManager
 import com.google.gson.JsonParseException
 import com.raul.showstream.data.AuthRepository
 import java.io.IOException
@@ -9,9 +11,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = AuthRepository()
+    private val sessionManager = SessionManager(application)
 
     // Solo modifico el estado desde este ViewModel.
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -35,6 +38,8 @@ class LoginViewModel : ViewModel() {
                     body?.ok == true &&
                     !body.token.isNullOrBlank()
                 ) {
+                    // Guardo la sesión después de recibir una respuesta válida.
+                    sessionManager.saveSession()
                     _uiState.value = LoginUiState(loginSuccess = true)
                 } else {
                     val message = when (response.code()) {

@@ -35,7 +35,8 @@ import com.raul.showstream.presentation.LoginViewModel
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
-    loginViewModel: LoginViewModel = viewModel()
+    loginViewModel: LoginViewModel = viewModel(),
+    onLoginSuccess: () -> Unit = {}
 ) {
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -45,6 +46,12 @@ fun LoginScreen(
     // Observo los cambios que publica el ViewModel.
     val uiState by loginViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(uiState.loginSuccess) {
+        if (uiState.loginSuccess) {
+            onLoginSuccess()
+        }
+    }
 
     LaunchedEffect(uiState.errorMessage) {
         val message = uiState.errorMessage
@@ -150,10 +157,6 @@ fun LoginScreen(
 
             if (uiState.isLoading) {
                 CircularProgressIndicator()
-            }
-
-            if (uiState.loginSuccess) {
-                Text("Sesión iniciada correctamente.")
             }
         }
     }
