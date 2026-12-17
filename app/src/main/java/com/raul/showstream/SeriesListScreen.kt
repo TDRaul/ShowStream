@@ -1,7 +1,6 @@
 package com.raul.showstream
 
 import androidx.compose.foundation.clickable
-import com.raul.showstream.presentation.SeriesViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
-import androidx.compose.foundation.clickable
+import com.raul.showstream.presentation.SeriesViewModel
 
 @Composable
 fun SeriesListScreen(

@@ -1,8 +1,8 @@
-package com.raul.showstream
+package com.raul.showstream.presentation
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
-import com.raul.showstream.presentation.SeriesDetailViewModel
 
 @Composable
 fun SeriesDetailScreen(
@@ -94,7 +93,7 @@ fun SeriesDetailScreen(
                 val officialUrl = series.officialSite
                     ?.takeIf { it.isNotBlank() }
 
-                val uri = officialUrl?.let { Uri.parse(it) }
+                val uri = officialUrl?.toUri()
                 val isWebUrl = uri != null &&
                         (uri.scheme == "https" || uri.scheme == "http") &&
                         !uri.host.isNullOrBlank()
@@ -106,7 +105,7 @@ fun SeriesDetailScreen(
 
                             try {
                                 context.startActivity(intent)
-                            } catch (exception: ActivityNotFoundException) {
+                            } catch (_: ActivityNotFoundException) {
                                 Toast.makeText(
                                     context,
                                     "No hay un navegador disponible.",

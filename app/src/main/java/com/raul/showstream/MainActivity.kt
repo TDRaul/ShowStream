@@ -20,6 +20,7 @@ import com.raul.showstream.ui.theme.ShowStreamTheme
 import kotlinx.coroutines.delay
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.raul.showstream.presentation.SeriesDetailScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

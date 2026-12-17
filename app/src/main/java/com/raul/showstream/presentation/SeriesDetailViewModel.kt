@@ -46,7 +46,7 @@ class SeriesDetailViewModel(
                 }
             } catch (exception: CancellationException) {
                 throw exception
-            } catch (exception: Exception) {
+            } catch (_: Exception) {
                 _uiState.value = SeriesDetailUiState(
                     isLoading = false,
                     errorMessage = "No se ha podido leer la información."
