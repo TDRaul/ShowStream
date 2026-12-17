@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.raul.showstream.presentation.SeriesViewModel
+import androidx.compose.ui.semantics.Role
 
 @Composable
 fun SeriesListScreen(
@@ -106,7 +107,11 @@ fun SeriesListScreen(
         } else {
             if (uiState.isLoading) {
                 Row(
-                    modifier = Modifier.padding(vertical = 8.dp),
+                    modifier = Modifier
+                        .padding(vertical = 8.dp)
+                        .semantics {
+                            liveRegion = LiveRegionMode.Polite
+                        },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -145,7 +150,11 @@ fun SeriesListScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable(enabled = !uiState.isLoggingOut) {
+                            .clickable(
+                                enabled = !uiState.isLoggingOut,
+                                role = Role.Button,
+                                onClickLabel = "Abrir detalle"
+                            ) {
                                 onSeriesClick(series.id)
                             }
                             .padding(vertical = 12.dp),
