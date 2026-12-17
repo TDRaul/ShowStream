@@ -18,6 +18,8 @@ import androidx.navigation.compose.rememberNavController
 import com.raul.showstream.data.SessionManager
 import com.raul.showstream.ui.theme.ShowStreamTheme
 import kotlinx.coroutines.delay
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,17 +95,33 @@ fun ShowStreamNavigation(modifier: Modifier = Modifier) {
         composable("series") {
             SeriesListScreen(
                 onLogout = {
-                    // Borro la sesión antes de regresar al formulario.
                     sessionManager.clearSession()
 
                     navController.navigate("login") {
-                        // Retiro el catálogo del historial de navegación.
                         popUpTo("series") {
                             inclusive = true
                         }
 
                         launchSingleTop = true
                     }
+                },
+                onSeriesClick = { seriesId ->
+                    navController.navigate("detail/$seriesId")
+                }
+            )
+        }
+
+        composable(
+            route = "detail/{seriesId}",
+            arguments = listOf(
+                navArgument("seriesId") {
+                    type = NavType.IntType
+                }
+            )
+        ) {
+            SeriesDetailScreen(
+                onBack = {
+                    navController.popBackStack()
                 }
             )
         }

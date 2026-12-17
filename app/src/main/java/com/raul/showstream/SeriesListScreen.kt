@@ -1,5 +1,6 @@
 package com.raul.showstream
 
+import androidx.compose.foundation.clickable
 import com.raul.showstream.presentation.SeriesViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,13 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
+import androidx.compose.foundation.clickable
 
 @Composable
 fun SeriesListScreen(
     modifier: Modifier = Modifier,
     onLogout: () -> Unit,
-    seriesViewModel: SeriesViewModel =
-        viewModel()
+    onSeriesClick: (Int) -> Unit,
+    seriesViewModel: SeriesViewModel = viewModel()
 ) {
     val uiState by seriesViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -144,6 +146,9 @@ fun SeriesListScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clickable(enabled = !uiState.isLoggingOut) {
+                                onSeriesClick(series.id)
+                            }
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
