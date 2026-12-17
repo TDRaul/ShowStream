@@ -61,7 +61,7 @@ class SeriesViewModel(application: Application) :
                 }
             } catch (exception: CancellationException) {
                 throw exception
-            } catch (exception: Exception) {
+            } catch (_: Exception) {
                 // Conservo la lista local cuando falla la actualización.
                 _uiState.update {
                     it.copy(
@@ -92,7 +92,7 @@ class SeriesViewModel(application: Application) :
                 _uiState.value = SeriesUiState(loggedOut = true)
             } catch (exception: CancellationException) {
                 throw exception
-            } catch (exception: Exception) {
+            } catch (_: Exception) {
                 _uiState.update {
                     it.copy(
                         isLoading = false,
