@@ -25,3 +25,6 @@ local.properties
 *.keystore
 keystore.properties
 key.properties
+
+# Archivos generados para la entrega
+/app/release/
