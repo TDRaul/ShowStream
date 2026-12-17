@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.raul.showstream.presentation.SeriesDetailScreen
+import kotlin.time.Duration.Companion.seconds
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +60,7 @@ fun ShowStreamNavigation(modifier: Modifier = Modifier) {
             SplashScreen()
 
             LaunchedEffect(Unit) {
-                delay(2000)
+                delay(2.seconds)
 
                 // Consulto la sesión para elegir la pantalla de destino.
                 val destination = if (sessionManager.isLoggedIn()) {
