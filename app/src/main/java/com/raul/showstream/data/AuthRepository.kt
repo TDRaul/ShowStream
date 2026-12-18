@@ -9,14 +9,29 @@ class AuthRepository {
         email: String,
         password: String
     ): Response<LoginResponse> {
-        // Preparo los datos que necesita el servicio.
+        // Preparo los datos para iniciar sesión.
         val request = LoginRequest(
             email = email,
             password = password
         )
 
-        // Uso la clave que Gradle obtiene de local.properties.
         return RetrofitClient.authApi.login(
+            apiKey = BuildConfig.AUTH_API_KEY,
+            request = request
+        )
+    }
+
+    suspend fun register(
+        email: String,
+        password: String
+    ): Response<LoginResponse> {
+        // Preparo los datos para crear una cuenta.
+        val request = LoginRequest(
+            email = email,
+            password = password
+        )
+
+        return RetrofitClient.authApi.register(
             apiKey = BuildConfig.AUTH_API_KEY,
             request = request
         )

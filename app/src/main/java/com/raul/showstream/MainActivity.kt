@@ -83,13 +83,35 @@ fun ShowStreamNavigation(modifier: Modifier = Modifier) {
             LoginScreen(
                 onLoginSuccess = {
                     navController.navigate("series") {
-                        // Retiro Login para que Atrás no vuelva al formulario.
                         popUpTo("login") {
                             inclusive = true
                         }
 
                         launchSingleTop = true
                     }
+                },
+                onRegister = {
+                    navController.navigate("register") {
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        composable("register") {
+            RegisterScreen(
+                onRegistered = {
+                    // Abro un login nuevo y retiro los formularios anteriores.
+                    navController.navigate("login") {
+                        popUpTo("login") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                },
+                onBack = {
+                    navController.popBackStack()
                 }
             )
         }

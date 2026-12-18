@@ -31,12 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.raul.showstream.presentation.LoginViewModel
+import androidx.compose.material3.TextButton
 
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
     loginViewModel: LoginViewModel = viewModel(),
-    onLoginSuccess: () -> Unit = {}
+    onLoginSuccess: () -> Unit = {},
+    onRegister: () -> Unit = {}
 ) {
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -153,6 +155,13 @@ fun LoginScreen(
                     if (uiState.isLoading) "Iniciando sesión..."
                     else "Iniciar sesión"
                 )
+            }
+
+            TextButton(
+                onClick = onRegister,
+                enabled = !uiState.isLoading && !uiState.loginSuccess
+            ) {
+                Text("Registrarse")
             }
 
             if (uiState.isLoading) {
